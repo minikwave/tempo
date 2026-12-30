@@ -46,7 +46,8 @@ arbitrary = { workspace = true, features = ["derive"], optional = true }
 derive_more.workspace = true
 modular-bitfield = { version = "0.13.1", optional = true }
 serde = { workspace = true, features = ["derive"] }
-serde_json.workspace = true
+# `serde_json` needs `alloc` without `std`; the publish script only carries features declared here.
+serde_json = { workspace = true, features = ["alloc"] }
 once_cell = { version = "1.21", default-features = false }
 # `test-utils` RNG; rand 0.9 to match the dev-dependency below.
 rand = { version = "0.9", optional = true }
@@ -54,7 +55,8 @@ alloy-signer-local = { workspace = true, optional = true }
 
 # Cryptography
 aws-lc-rs = { workspace = true, optional = true }
-base64.workspace = true
+# `Engine::encode` needs `alloc` without `std`; the workspace `alloc` feature is dropped on publish.
+base64 = { workspace = true, features = ["alloc"] }
 commonware-cryptography.workspace = true
 p256 = { workspace = true, features = ["ecdsa"] }
 # `alloc` keeps the no_std verifier's large key state on the heap instead of the stack.
